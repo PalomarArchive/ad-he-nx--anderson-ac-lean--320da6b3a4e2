@@ -1,0 +1,18 @@
+{
+  "challenge_module": "AndersonChallenge",
+  "solution_module": "AndersonSolution",
+  "theorem_names": [
+    "AndersonPalomar.translated_interval",
+    "AndersonPalomar.weak_disorder",
+    "AndersonPalomar.measurable_event",
+    "AndersonPalomar.raw_proposition_five",
+    "AndersonPalomar.raw_eventual_half",
+    "AndersonPalomar.uniform_weak_disorder"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

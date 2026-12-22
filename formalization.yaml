@@ -1,0 +1,161 @@
+version: "v0.4"
+project:
+  name: Random Schrödinger operators and the existence of absolutely continuous spectrum in the Anderson model
+  description: >-
+    On the integer lattice in dimension at least three, add an independent
+    identically distributed potential to the adjacency operator. For a law
+    with bounded density and compact support, each sufficiently small positive
+    coupling gives almost surely purely absolutely continuous spectrum on
+    an explicit open interval. The interval shifts by the coupling times the
+    mean of the law. Each nonempty open subinterval has positive spectral
+    mass at the origin. A common threshold works under fixed support and
+    density bounds. The formalization also proves the finite periodic
+    certificate estimate for standardized laws.
+  authors: [Adam Henriksson]
+  responsible_maintainers: [Adam Henriksson]
+  license: Apache-2.0
+classification:
+  arxiv: [math.SP, math-ph, math.PR]
+  msc2020: ["47B80", "81Q10", "82B44", "60H25", "68V20"]
+sources:
+  - title: "Random Schrödinger operators and the existence of absolutely continuous spectrum in the Anderson model"
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25510154"
+    location: "https://zenodo.org/records/25510154"
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: "Preprint revised 21 December 2026, deposited 22 December 2026. Theorem 1, Proposition 5 and Corollary 6."
+  - title: "Absolutely Continuous Spectrum Beyond Uniform Disorder in the Anderson Model"
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25508446"
+    location: "https://zenodo.org/records/25508446"
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: "Earlier deposit on 22 December 2026, under the preceding title."
+  - title: "TUP-0035-Anderson-Revised"
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25507150"
+    location: "https://zenodo.org/records/25507150"
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: "Earlier deposit, 21 December 2026."
+  - title: "TUP-0035-Anderson 77"
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25437845"
+    location: "https://zenodo.org/records/25437845"
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: "Earlier deposit, 20 December 2026."
+  - title: "Anderson-bounded-densities-v1 2"
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25422745"
+    location: "https://zenodo.org/records/25422745"
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: "Earlier deposit, 19 December 2026."
+  - title: "Anderson-Densities"
+    authors: [Adam Henriksson]
+    id: "doi:10.5281/zenodo.25262470"
+    location: "https://zenodo.org/records/25262470"
+    type: paper
+    relationship: background
+    author_endorsement: participated
+    note: "Earlier deposit, 16 December 2026."
+  - title: Absolutely continuous spectrum for weak-disorder Anderson models in dimensions at least three
+    authors: [OpenAI]
+    location: "https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Absolutely-Continuous-Spectrum-for-Weak-Disorder-Anderson-Models-in-Dimensions-at-Least-Three-September-23-2026/paper.pdf"
+    type: paper
+    relationship: background
+    note: "23 September 2026. Theorem 1.1 and equation (2), cited as [7] in the preprint."
+  - title: Schrödinger operators in the twenty-first century
+    authors: [Barry Simon]
+    type: paper
+    relationship: background
+    note: "Mathematical Physics 2000, pp. 283–288. Example 2.1 and Problem 1, cited as [9]."
+related_formalizations:
+  - id: "https://zenodo.org/records/25510154"
+    relationship: adapts
+    note: >-
+      The deposited Lean 4.34.1 development supplies the entire mathematical
+      proof. This port uses Lean 4.35.0 modules and an explicit finite uniform
+      mass function. File hashes and changes are listed in provenance/sources.tsv.
+  - id: "https://github.com/cadamcat/anderson-ac-lean4/tree/27247591f6ccabad193e530c2babcffe4fc7fd96"
+    relationship: adapts
+    note: "Yao Xu's formalization for uniform disorder. The deposited proof adapts the finite-volume and spectral arguments."
+  - id: "https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean"
+    relationship: reuses
+    note: "OpenAI's certificate definitions and the polar integration argument."
+  - id: "https://github.com/LeanPool/lean-pool/tree/e41941e04db5ee7cce773e64203765566b04a416"
+    relationship: reuses
+    note: "Borel functional calculus and projection-valued measures from LeanPool and Spectra, via Xu."
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/1892f4f4d83ca0f67f88a6add28b2cea82747f32"
+    relationship: reuses
+    note: "Herglotz–Nevanlinna representation and related lemmas, via Xu."
+status:
+  scope: >-
+    Six comparisons cover the translated interval for a fixed law, existence
+    of an absolutely continuous interval, measurability of the certificate
+    event, convergence of its probability to one, an eventual one-half
+    bound and the uniform weak-disorder theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6.3 Astra]
+      framework: OpenAI
+      tool_setup: >-
+        The preprint records AI assistance with the research, programs and
+        draft and identifies GPT-6.3 Astra as the principal AI contributor
+        to the proof.
+      cost: {wall_time: not tracked, spend_usd: not tracked, hardware: not tracked}
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Lean version and API migration, visibility annotations, independent
+        statement file, proof wrappers, checks, packaging and documentation.
+      cost: {wall_time: not tracked, spend_usd: not tracked, hardware: not tracked}
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The deposited proofs are Anderson.ac_interval for Theorem 1,
+    Anderson.raw_proposition_five for Proposition 5 and Anderson.corollary_six
+    for Corollary 6. The comparison with the displayed endpoints specializes
+    the uniform theorem to bounds for one law. The weak_disorder comparison
+    asserts existence of an interval without specifying endpoints. Scalar spectral
+    measures are characterized by all moments of a bounded self-adjoint
+    operator. Absolute continuity is stated for their restrictions to the
+    interval, together with a separate nonzero vector with globally
+    absolutely continuous measure. Proposition 5 uses the positive hopping
+    convention, the original coordinates and a pointwise limit in energy.
+    Corollary 6 chooses the threshold before the law and allows the
+    exceptional set to depend on each fixed coupling.
+review:
+  status: self-assessed
+  notes: >-
+    Local checks using the Palomar source and metadata readers passed.
+    Comparison against the locally tested port found no changes to the
+    proof code, challenge statements or axiom audit. The separate statement tests have been
+    updated. A fresh build of this package is pending. In the previous
+    local build on Lean 4.35.0 the 72 axiom reports contained only the three
+    permitted axioms. Local Comparator matched the six targets and replay
+    passed with Lean, Con-Ron and NanoDa on prebuilt exports. Nested
+    Bubblewrap could not open a NETLINK_ROUTE socket in the local environment.
+    The local replay ran without that inner sandbox. The official workflow
+    is separate. The preprint reports no independent review.
+alignment:
+  namespace: AndersonPalomar
+  statements:
+    - {source: "Theorem 1, translated interval for a fixed law", lean: AndersonPalomar.translated_interval, module: AndersonSolution, status: proved}
+    - {source: "Theorem 1, interval existence for arbitrary independent realizations", lean: AndersonPalomar.weak_disorder, module: AndersonSolution, status: proved}
+    - {source: "Proposition 5, measurability of the finite certificate event", lean: AndersonPalomar.measurable_event, module: AndersonSolution, status: proved}
+    - {source: "Proposition 5, certificate probabilities converge to one", lean: AndersonPalomar.raw_proposition_five, module: AndersonSolution, status: proved}
+    - {source: "Proposition 5, eventual probability at least one half", lean: AndersonPalomar.raw_eventual_half, module: AndersonSolution, status: proved}
+    - {source: "Corollary 6, common threshold for fixed support and density bounds", lean: AndersonPalomar.uniform_weak_disorder, module: AndersonSolution, status: proved}

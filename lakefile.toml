@@ -1,0 +1,29 @@
+name = "AndersonBoundedDensities"
+version = "0.2.0"
+defaultTargets = ["AndersonChallenge", "AndersonSolution"]
+weakLeanArgs = ["-j1", "-DElab.async=false"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[lean_lib]]
+name = "OAI"
+globs = ["OAI.+"]
+
+[[lean_lib]]
+name = "AndersonAC"
+globs = ["AndersonAC.+"]
+
+[[lean_lib]]
+name = "General"
+
+[[lean_lib]]
+name = "AndersonChallenge"
+
+[[lean_lib]]
+name = "AndersonSolution"

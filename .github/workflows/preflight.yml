@@ -1,0 +1,39 @@
+name: Palomar preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      responsible_author:
+        description: "I am a responsible author or maintainer for this submission"
+        type: boolean
+        default: false
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the submission
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check source inventory, declarations and dependency pins
+        run: |
+          python3 scripts/check-lean-sources.py
+          python3 scripts/check-project.py
+
+  palomar-preflight:
+    needs: sources
+    if: inputs.responsible_author
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@d066dabad07f4926a9cc6e51c0a69424d3305af0
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: d066dabad07f4926a9cc6e51c0a69424d3305af0
+      request_id: andersonac01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
